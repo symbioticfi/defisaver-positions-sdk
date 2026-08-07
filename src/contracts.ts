@@ -112,6 +112,24 @@ export const getErc4626ContractViem = (client: Client, address: HexString) => {
   });
 };
 
+export const getSymbioticVaultContractViem = (client: Client, address: HexString) => {
+  const abi = getConfigContractAbi('SymbioticVault') as typeof configRaw['SymbioticVault']['abi'];
+  return getContract({
+    address,
+    abi,
+    client,
+  });
+};
+
+export const getSymbioticWithdrawalQueueContractViem = (client: Client, address: HexString) => {
+  const abi = getConfigContractAbi('SymbioticWithdrawalQueue') as typeof configRaw['SymbioticWithdrawalQueue']['abi'];
+  return getContract({
+    address,
+    abi,
+    client,
+  });
+};
+
 export const getYearnV3VaultContractViem = (client: Client, address: HexString) => {
   const abi = getConfigContractAbi('YearnV3Vault') as typeof configRaw['YearnV3Vault']['abi'];
   return getContract({

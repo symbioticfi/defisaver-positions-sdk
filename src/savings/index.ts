@@ -5,6 +5,7 @@ import {
   SkySavingsType,
   SparkSavingsVaultType,
   SummerVaultType,
+  SymbioticVaultType,
   YearnV3VaultType,
   YearnVaultType,
 } from '../types';
@@ -15,6 +16,7 @@ import * as makerDsr from './makerDsr';
 import * as skyOptions from './skyOptions';
 import * as sparkSavingsVaults from './sparkSavingsVaults';
 import * as summerVaults from './summerVaults';
+import * as symbioticVaults from './symbioticVaults';
 import * as yearnV3Vaults from './yearnV3Vaults';
 
 export {
@@ -24,6 +26,7 @@ export {
   skyOptions,
   sparkSavingsVaults,
   summerVaults,
+  symbioticVaults,
   yearnV3Vaults,
 };
 
@@ -38,6 +41,7 @@ export const getSavingsData = async (
   const yearnV3VaultsList = Object.keys(yearnV3Vaults.yearnV3VaultsOptions.YEARN_V3_VAULTS) as YearnV3VaultType[];
   const summerVaultsList = (Object.keys(summerVaults.summerVaultsOptions.SUMMER_VAULTS) as SummerVaultType[])
     .filter((key) => summerVaults.summerVaultsOptions.getSummerVault(key).network === network);
+  const symbioticVaultsList = Object.keys(symbioticVaults.symbioticVaultsOptions.SYMBIOTIC_VAULTS) as SymbioticVaultType[];
 
   const savingsData: SavingsData = {};
 
@@ -95,6 +99,15 @@ export const getSavingsData = async (
           console.error('[getSavingsData] Error fetching Sky savings data:', err);
         }
       })(),
+      ...symbioticVaultsList.map(async (vaultKey) => {
+        try {
+          const vault = symbioticVaults.symbioticVaultsOptions.getSymbioticVault(vaultKey);
+          const data = await symbioticVaults.getSymbioticVaultData(provider, network, vault, accounts);
+          savingsData[vaultKey] = data;
+        } catch (err) {
+          console.error(`[getSavingsData] Error fetching symbiotic vault ${vaultKey}:`, err);
+        }
+      }),
     ] : []),
     ...summerVaultsList.map(async (vaultKey) => {
       try {
