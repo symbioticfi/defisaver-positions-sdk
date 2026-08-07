@@ -25,13 +25,13 @@
     "@types/lodash": "^4.17.15",
     "@types/memoizee": "^0.4.12",
     "decimal.js": "^10.6.0",
-    "graphql-request": "^1.8.2",
+    "graphql-request": "^7.4.0",
     "lodash": "^4.17.21",
     "memoizee": "^0.4.17",
     "viem": "^2.37.9"
   },
   "devDependencies": {
-    "@defisaver/eslint-config": "^1.0.1",
+    "@defisaver/eslint-config": "^2.1.0",
     "@metamask/eth-json-rpc-middleware": "^15.0.1",
     "@metamask/eth-json-rpc-provider": "^4.1.6",
     "@types/chai": "^5.0.0",
@@ -40,7 +40,7 @@
     "dotenv": "^16.3.1",
     "eslint": "^8.49.0",
     "eslint-plugin-import": "^2.31.0",
-    "mocha": "^10.2.0",
+    "mocha": "^11.8.0",
     "nock": "^14.0.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.2.2"
